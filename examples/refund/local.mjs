@@ -4,7 +4,7 @@ import { OSuite } from 'osuite'
 
 export function temporal() {
   const path = process.env.TEMPORAL_CLI
-  const executable = path ? { type: 'existing-path', path } : { type: 'cached-download', version: '1.11.0' }
+  const executable = path ? { type: 'existing-path', path } : { type: 'cached-download', version: 'v1.11.0' }
   return TestWorkflowEnvironment.createLocal({
     server: { ip: '127.0.0.1', ui: false, executable },
   })
