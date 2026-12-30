@@ -37,7 +37,9 @@ export function setup(baseUrl, crash = false) {
     if (order === 'definite-typed') throw ApplicationFailure.create({ type: 'CardDeclined', message: 'Declined' })
     const result = await issue(baseUrl, order, 1200)
     if (crash) await new Promise(() => {})
-    if (['timeout', 'last', 'heartbeat', 'cancel-running'].includes(order)) await ctx.sleep(1600)
+    // Far past the one second limit: a busy server may enforce a timeout late.
+    if (['timeout', 'last'].includes(order)) await ctx.sleep(10_000)
+    if (['heartbeat', 'cancel-running'].includes(order)) await ctx.sleep(1600)
     if (['lost', 'reader-error', 'unknown', 'late', 'blind'].includes(order)) throw Error(secret)
     return result
   }
