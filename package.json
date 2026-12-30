@@ -1,0 +1,58 @@
+{
+  "name": "osuite-temporal",
+  "version": "0.1.0",
+  "description": "OSuite approval and outcome tracking for Temporal TypeScript Activities",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OndCo/osuite-temporal.git"
+  },
+  "keywords": [
+    "temporal",
+    "temporal-plugin",
+    "osuite",
+    "approval",
+    "ai-agents"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "docs/integration-guide.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test --test-reporter=spec test/*.test.mjs",
+    "example": "npm run build && node examples/refund/run.mjs"
+  },
+  "peerDependencies": {
+    "@temporalio/activity": "^1.28.0",
+    "@temporalio/common": "^1.28.0",
+    "@temporalio/plugin": "^1.28.0",
+    "@temporalio/worker": "^1.28.0",
+    "@temporalio/workflow": "^1.28.0",
+    "osuite": "^3.4.0"
+  },
+  "devDependencies": {
+    "@temporalio/activity": "1.28.0",
+    "@temporalio/client": "1.28.0",
+    "@temporalio/common": "1.28.0",
+    "@temporalio/plugin": "1.28.0",
+    "@temporalio/testing": "1.28.0",
+    "@temporalio/worker": "1.28.0",
+    "@temporalio/workflow": "1.28.0",
+    "@types/node": "22.15.30",
+    "osuite": "3.4.0",
+    "typescript": "5.9.3"
+  }
+}
