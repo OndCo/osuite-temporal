@@ -20,7 +20,7 @@ The [example](examples/refund/run.mjs) downloads the Temporal CLI on its first r
 ## Install in an app
 
 ```sh
-npm install github:OndCo/osuite-temporal osuite
+npm install osuite-temporal osuite
 ```
 
 The plugin works in CommonJS and ES module projects. It uses the `@temporalio/*` 1.28 packages your app already has, and OSuite 3.4 or newer.

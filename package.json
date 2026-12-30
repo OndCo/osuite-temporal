@@ -7,6 +7,13 @@
     "type": "git",
     "url": "git+https://github.com/OndCo/osuite-temporal.git"
   },
+  "keywords": [
+    "temporal",
+    "temporal-plugin",
+    "osuite",
+    "approval",
+    "ai-agents"
+  ],
   "engines": {
     "node": ">=22"
   },
